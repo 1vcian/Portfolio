@@ -1580,6 +1580,7 @@ html .fact.reveal:hover {
 }
 
 .project__media > .phones,
+.project__media > .live,
 .project__media > .desk,
 .project__media > .shot-link,
 .project__media > .shot,
@@ -2614,4 +2615,87 @@ html .card.reveal:hover {
     transition-duration: 0.01ms !important;
     transition-delay: 0ms !important;
   }
+}
+
+/* Vetro: a real phone, live in the page (components/ui/LivePhone.tsx). The
+   embedded page is 360 x 680 (a 9:16 screen and its 40-pixel button bar). */
+.live {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 2% 0;
+}
+
+.live__phone {
+  width: min(100%, 360px);
+  aspect-ratio: 360 / 680;
+  overflow: hidden;
+  border: 4px solid var(--ink);
+  border-radius: 30px;
+  background: #000;
+  box-shadow: 0 0 0 3px var(--paper), 9px 9px 0 3px var(--accent);
+}
+
+.live__phone iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.live__poster {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: #000;
+  cursor: pointer;
+}
+
+.live__poster img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.85) brightness(0.72);
+  transition: filter 0.25s ease;
+}
+
+.live__poster:hover img,
+.live__poster:focus-visible img {
+  filter: none;
+}
+
+.live__play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 18px;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  border: 3px solid var(--ink);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink);
+  font-weight: 700;
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.live__play svg {
+  width: 15px;
+  height: 15px;
+}
+
+.live__note {
+  max-width: 360px;
+  margin: 0;
+  font-size: 0.85rem;
+  text-align: center;
+  opacity: 0.75;
 }

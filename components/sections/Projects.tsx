@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import { Fx, Links, Media, Project, SmallProject, featured, more } from "../../data/projects";
 import { asset } from "../../lib/site";
 import ProjectPager from "../ui/ProjectPager";
+import LivePhone from "../ui/LivePhone";
 import Reveal from "../ui/Reveal";
 import Rich from "../ui/Rich";
 import SectionHead from "../ui/SectionHead";
@@ -181,6 +182,10 @@ function ProjectMedia({ media, title, href, fx }: { media: Media; title: string;
         {list}
       </div>
     );
+  }
+
+  if (media.type === "live") {
+    return <LivePhone src={media.src} poster={media.poster} label={media.label} note={media.note} alt={media.alt} />;
   }
 
   if (media.type === "phones") {

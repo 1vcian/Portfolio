@@ -15,6 +15,8 @@ export type Links = {
 export type Media =
   | { type: "wide"; src: string; alt: string }
   | { type: "phones"; srcs: string[]; alt: string }
+  /** A live demo in the page, loaded on request: an iframe and a screenshot until then. */
+  | { type: "live"; src: string; poster: string; label: string; note: string; alt: string }
   | {
       type: "milestones";
       items: { id: string; label: string; state: "done" | "next" | "todo" }[];
@@ -51,6 +53,30 @@ export type SmallProject = {
 };
 
 export const featured: Project[] = [
+  {
+    slug: "vetro",
+    tint: "#63dc9c",
+    fx: "checks",
+    title: "Vetro",
+    kicker: "Source-available · Emulation",
+    status: { label: "Work in progress", tone: "wip" },
+    paragraphs: [
+      "The goal: a **complete ARM64 Android system emulated inside a browser tab**, with an analysis layer that sees everything apps do from the outside. No install, no root, no server.",
+      "**It runs Android today, and the phone on this page is it**: press play and Minesweeper starts in a real Android, emulated in your tab. On the site, Chrome or Edge the project's own AOSP 15 build with microG reaches its home screen from a prebuilt snapshot; you can install an APK by dragging it onto the page, and an app opens and reacts to touch. Underneath is an AArch64 CPU emulator in **Rust compiled to WebAssembly**, with a block JIT that emits WASM, checked against QEMU instruction by instruction: Linux 6.18 boots with a log identical to QEMU's and the LTP syscall tests match `qemu-aarch64` in CI.",
+      "**And at full speed on your own computer.** Vetro Connect, a small companion app for Windows, macOS and Linux, gives the phone real internet and can run the same Android image with the computer's hardware virtualization (HVF on Apple silicon). The same page on the site then drives it: app catalog, drag-and-drop APK install, a **live file manager** for app data and a **network inspector** that shows every HTTP request with headers, timings and HAR/pcapng export.",
+      "Still in progress: Binder and TLS inspection from the outside, a timeline that ties each request to the tap that caused it, and record & replay down to a single instruction.",
+    ],
+    tags: ["Rust", "WebAssembly", "AArch64", "JIT", "AOSP", "Linux kernel", "QEMU", "Python"],
+    links: { live: "https://1vcian.me/Vetro/", github: "https://github.com/1vcian/Vetro" },
+    media: {
+      type: "live",
+      src: "https://1vcian.me/Vetro/app/?embed=1&app=minesweeper",
+      poster: "/projects/vetro-live.webp",
+      label: "Play Minesweeper, live",
+      note: "A real Android phone emulated in this tab: desktop Chrome or Edge, about 0.7 GB the first time, seconds after that.",
+      alt: "Vetro's embedded Android phone running Minesweeper",
+    },
+  },
   {
     slug: "brucia",
     tint: "#ff6a2b",
@@ -193,42 +219,6 @@ export const featured: Project[] = [
       github: "https://github.com/1vcian/Pokemon-TCGP-Card-Scanner",
     },
     media: { type: "wide", src: "/projects/cardscanner.webp", alt: "Card Scanner detecting Pokémon cards in a screenshot" },
-  },
-  {
-    slug: "vetro",
-    tint: "#63dc9c",
-    fx: "checks",
-    title: "Vetro",
-    kicker: "Source-available · Emulation",
-    status: { label: "Work in progress", tone: "wip" },
-    paragraphs: [
-      "The goal: a **complete ARM64 Android system emulated inside a browser tab**, with an analysis layer that sees everything apps do from the outside. No install, no root, no server.",
-      "**It runs Android today.** Open the page in Chrome or Edge and the project's own AOSP 15 build with microG reaches its home screen from a prebuilt snapshot; you can install an APK by dragging it onto the page, and an app opens and reacts to touch. Underneath is an AArch64 CPU emulator in **Rust compiled to WebAssembly**, with a block JIT that emits WASM, checked against QEMU instruction by instruction: Linux 6.18 boots with a log identical to QEMU's and the LTP syscall tests match `qemu-aarch64` in CI.",
-      "**And at full speed on your own computer.** Vetro Connect, a small companion app for Windows, macOS and Linux, gives the phone real internet and can run the same Android image with the computer's hardware virtualization (HVF on Apple silicon). The same page on the site then drives it: app catalog, drag-and-drop APK install, a **live file manager** for app data and a **network inspector** that shows every HTTP request with headers, timings and HAR/pcapng export.",
-      "Still in progress: Binder and TLS inspection from the outside, a timeline that ties each request to the tap that caused it, and record & replay down to a single instruction.",
-    ],
-    tags: ["Rust", "WebAssembly", "AArch64", "JIT", "AOSP", "Linux kernel", "QEMU", "Python"],
-    links: { live: "https://1vcian.me/Vetro/", github: "https://github.com/1vcian/Vetro" },
-    media: {
-      type: "milestones",
-      items: [
-        { id: "M0", label: "Scaffolding and QEMU oracle", state: "done" },
-        { id: "M1", label: "AArch64 CPU interpreter", state: "done" },
-        { id: "M2", label: "Linux user-mode syscalls", state: "done" },
-        { id: "M3", label: "System mode, kernel boot", state: "done" },
-        { id: "M4", label: "JIT to WebAssembly", state: "done" },
-        { id: "M5", label: "Android boots", state: "done" },
-        { id: "M6", label: "Snapshots and APK install", state: "done" },
-        { id: "M7", label: "Network analysis and timeline", state: "next" },
-        { id: "M8", label: "Binder and privacy", state: "next" },
-        { id: "M9", label: "Code tracing and scripting", state: "todo" },
-        { id: "M10", label: "Record & replay, 1.0", state: "next" },
-      ],
-      shots: [
-        { src: "/projects/vetro-android.webp", width: 1400, height: 1114, alt: "Vetro on 1vcian.me driving Android with the Mac's hardware virtualization: Minesweeper running, the app catalog beside it" },
-        { src: "/projects/vetro-inspector.webp", width: 1400, height: 459, alt: "Vetro's network inspector: an HTTP request from the phone with its response headers and timing waterfall" },
-      ],
-    },
   },
   {
     slug: "egnss",
