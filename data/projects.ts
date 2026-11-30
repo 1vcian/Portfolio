@@ -15,7 +15,12 @@ export type Links = {
 export type Media =
   | { type: "wide"; src: string; alt: string }
   | { type: "phones"; srcs: string[]; alt: string }
-  | { type: "milestones"; items: { id: string; label: string; state: "done" | "next" | "todo" }[] };
+  | {
+      type: "milestones";
+      items: { id: string; label: string; state: "done" | "next" | "todo" }[];
+      /** Screenshots laid on the desk above the roadmap. */
+      shots?: { src: string; alt: string; width: number; height: number }[];
+    };
 
 export type Project = {
   slug: string;
@@ -199,9 +204,10 @@ export const featured: Project[] = [
     paragraphs: [
       "The goal: a **complete ARM64 Android system emulated inside a browser tab**, with an analysis layer that sees everything apps do from the outside. No install, no root, no server.",
       "**It runs Android today.** Open the page in Chrome or Edge and the project's own AOSP 15 build with microG reaches its home screen from a prebuilt snapshot; you can install an APK by dragging it onto the page, and an app opens and reacts to touch. Underneath is an AArch64 CPU emulator in **Rust compiled to WebAssembly**, with a block JIT that emits WASM, checked against QEMU instruction by instruction: Linux 6.18 boots with a log identical to QEMU's and the LTP syscall tests match `qemu-aarch64` in CI.",
-      "Now in progress: the analysis layer. A network inspector and a timeline that ties each request to the tap that caused it, real internet through a small companion app on your own computer, a live file manager for app data, and record & replay down to a single instruction.",
+      "**And at full speed on your own computer.** Vetro Connect, a small companion app for Windows, macOS and Linux, gives the phone real internet and can run the same Android image with the computer's hardware virtualization (HVF on Apple silicon). The same page on the site then drives it: app catalog, drag-and-drop APK install, a **live file manager** for app data and a **network inspector** that shows every HTTP request with headers, timings and HAR/pcapng export.",
+      "Still in progress: Binder and TLS inspection from the outside, a timeline that ties each request to the tap that caused it, and record & replay down to a single instruction.",
     ],
-    tags: ["Rust", "WebAssembly", "AArch64", "JIT", "AOSP", "Linux kernel"],
+    tags: ["Rust", "WebAssembly", "AArch64", "JIT", "AOSP", "Linux kernel", "QEMU", "Python"],
     links: { live: "https://1vcian.me/Vetro/", github: "https://github.com/1vcian/Vetro" },
     media: {
       type: "milestones",
@@ -217,6 +223,10 @@ export const featured: Project[] = [
         { id: "M8", label: "Binder and privacy", state: "next" },
         { id: "M9", label: "Code tracing and scripting", state: "todo" },
         { id: "M10", label: "Record & replay, 1.0", state: "next" },
+      ],
+      shots: [
+        { src: "/projects/vetro-android.webp", width: 1400, height: 1114, alt: "Vetro on 1vcian.me driving Android with the Mac's hardware virtualization: Minesweeper running, the app catalog beside it" },
+        { src: "/projects/vetro-inspector.webp", width: 1400, height: 459, alt: "Vetro's network inspector: an HTTP request from the phone with its response headers and timing waterfall" },
       ],
     },
   },

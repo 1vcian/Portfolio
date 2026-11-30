@@ -1441,6 +1441,34 @@ html .fact.reveal:hover {
   transform: translateX(calc(-15% + var(--f) * 13%)) translateY(6%) rotate(calc(6deg + var(--f) * 7deg));
 }
 
+/* Vetro: two screenshots on the desk, the second one overlapping the first, then the roadmap. */
+.desk {
+  display: grid;
+  gap: 34px;
+}
+
+.desk__shots {
+  position: relative;
+  padding-bottom: 4%;
+}
+
+.desk__shots .shot img {
+  height: auto;
+  aspect-ratio: auto;
+}
+
+.desk__shots .shot:nth-child(1) {
+  width: 80%;
+}
+
+.desk__shots .shot:nth-child(2) {
+  position: relative;
+  z-index: 2;
+  width: 82%;
+  margin: -16% 0 0 auto;
+  --dir: -1;
+}
+
 /* A roadmap, as a to-do list on ruled paper. */
 .checklist {
   position: relative;
@@ -1552,6 +1580,7 @@ html .fact.reveal:hover {
 }
 
 .project__media > .phones,
+.project__media > .desk,
 .project__media > .shot-link,
 .project__media > .shot,
 .project__media > .checklist {

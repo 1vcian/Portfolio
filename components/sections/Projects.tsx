@@ -150,7 +150,7 @@ function ProjectMedia({ media, title, href, fx }: { media: Media; title: string;
   // A roadmap, drawn as a to-do list on a sheet of ruled paper.
   if (media.type === "milestones") {
     const done = media.items.filter((m) => m.state === "done").length;
-    return (
+    const list = (
       <div className="checklist" role="img" aria-label={`${title} roadmap: ${done} of ${media.items.length} milestones done`}>
         <p className="checklist__title">
           {title} roadmap <span>{done} / {media.items.length}</span>
@@ -165,6 +165,20 @@ function ProjectMedia({ media, title, href, fx }: { media: Media; title: string;
             </li>
           ))}
         </ol>
+      </div>
+    );
+    if (!media.shots?.length) return list;
+    // Vetro: screenshots of the running product, fanned above the roadmap.
+    return (
+      <div className="desk">
+        <div className="desk__shots">
+          {media.shots.map((shot) => (
+            <div className="shot" key={shot.src}>
+              <img src={asset(shot.src)} alt={shot.alt} width={shot.width} height={shot.height} loading="lazy" />
+            </div>
+          ))}
+        </div>
+        {list}
       </div>
     );
   }
