@@ -58,11 +58,11 @@ export const featured: Project[] = [
     tint: "#63dc9c",
     fx: "checks",
     title: "Vetro",
-    kicker: "Source-available · Emulation",
+    kicker: "Open source · Emulation",
     status: { label: "Work in progress", tone: "wip" },
     paragraphs: [
       "The goal: a **complete ARM64 Android system emulated inside a browser tab**, with an analysis layer that sees everything apps do from the outside. No install, no root, no server.",
-      "**It runs Android today, and the phone on this page is it**: press play and Minesweeper starts in a real Android, emulated in your tab. On the site, Chrome or Edge the project's own AOSP 15 build with microG reaches its home screen from a prebuilt snapshot; you can install an APK by dragging it onto the page, and an app opens and reacts to touch. Underneath is an AArch64 CPU emulator in **Rust compiled to WebAssembly**, with a block JIT that emits WASM, checked against QEMU instruction by instruction: Linux 6.18 boots with a log identical to QEMU's and the LTP syscall tests match `qemu-aarch64` in CI.",
+      "**It runs Android today, and the phone on this page is it**: press play and the Flowit puzzle game starts in a real Android, emulated in your tab. On the site, Chrome or Edge the project's own AOSP 15 build with microG reaches its home screen from a prebuilt snapshot; you can install an APK by dragging it onto the page, and an app opens and reacts to touch. Underneath is an AArch64 CPU emulator in **Rust compiled to WebAssembly**, with a block JIT that emits WASM, checked against QEMU instruction by instruction: Linux 6.18 boots with a log identical to QEMU's and the LTP syscall tests match `qemu-aarch64` in CI.",
       "**And at full speed on your own computer.** Vetro Connect, a small companion app for Windows, macOS and Linux, gives the phone real internet and can run the same Android image with the computer's hardware virtualization (HVF on Apple silicon). The same page on the site then drives it: app catalog, drag-and-drop APK install, a **live file manager** for app data and a **network inspector** that shows every HTTP request with headers, timings and HAR/pcapng export.",
       "Still in progress: Binder and TLS inspection from the outside, a timeline that ties each request to the tap that caused it, and record & replay down to a single instruction.",
     ],
@@ -70,11 +70,11 @@ export const featured: Project[] = [
     links: { live: "https://1vcian.me/Vetro/", github: "https://github.com/1vcian/Vetro" },
     media: {
       type: "live",
-      src: "https://1vcian.me/Vetro/app/?embed=1&app=minesweeper",
+      src: "https://1vcian.me/Vetro/app/?embed=1&app=flowit",
       poster: "/projects/vetro-live.webp",
-      label: "Play Minesweeper, live",
+      label: "Play Flowit, live",
       note: "A real Android phone emulated in this tab: desktop Chrome or Edge, about 0.7 GB the first time, seconds after that.",
-      alt: "Vetro's embedded Android phone running Minesweeper",
+      alt: "Vetro's embedded Android phone running Flowit",
     },
   },
   {
