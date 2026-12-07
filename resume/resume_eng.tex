@@ -183,6 +183,13 @@
   % Right column content
   \section{Projects \hfill \normalfont\small\href{https://github.com/1vcian}{View more on GitHub}}
 
+  \projectitem{Vetro}{Live}{ARM64 Android 15 + microG emulated in the browser (Rust/WASM)}{https://1vcian.me/Vetro/}{https://github.com/1vcian/Vetro}
+    \item Multi-core \textbf{AArch64 JIT}, WebGL2 GPU, \textbf{4,100+} F-Droid apps, QEMU parity
+    \item Out-of-band \textbf{Memory Scanner} (pause, live RAM patch), \textbf{HAR}, SQLite, replay
+  \end{itemize}
+
+  \vspace{0.2cm}
+
   \projectitem{Brucia}{Active}{Android app + ESP32 firmware for authorized security research}{https://1vcian.me/Brucia/}{https://github.com/1vcian/Brucia}
     \item Wi-Fi tests beyond Bruce or Flipper, \textbf{GPS} wardriving, \textbf{De Bruijn} sweeps
     \item \textbf{17} releases, \textbf{69} firmware builds each, \textbf{1,200} automated app tests
@@ -209,13 +216,6 @@
     \item Signed cloud saves (SHA-256, \textbf{10}-slot ring): \textbf{1} read and \textbf{1} write per session
     \item Leaderboard served as static JSON rebuilt hourly by CI: \textbf{zero} database reads
     \item CI pipeline that publishes its YouTube Shorts: \textbf{100+} videos, hands-off
-  \end{itemize}
-
-  \vspace{0.2cm}
-
-  \projectitem{im.center}{Live}{Link-in-bio pages on a pay-to-rank leaderboard, with Stripe}{https://im.center/}{null}
-    \item Fits Cloudflare's free tier (\textbf{100k} requests/day cap), \textbf{10 ms} of CPU each
-    \item \textbf{900+} automated tests; idle database writes cut by about \textbf{75\%}
   \end{itemize}
 
   \vspace{0.2cm}
