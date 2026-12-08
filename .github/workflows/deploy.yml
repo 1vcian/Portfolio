@@ -3,6 +3,10 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  schedule:
+    # Rebuild daily at 06:00 UTC so GitHub star/fork counts stay fresh on the
+    # live site and in both compiled LaTeX résumé PDFs.
+    - cron: '0 6 * * *'
   workflow_dispatch:
 
 permissions:
@@ -19,9 +23,23 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Refresh GitHub star & fork counts
+        id: stats
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
+        run: node scripts/update-github-stats.mjs
+
       # The résumé is written in LaTeX (resume/). Compiling it here means the PDF
       # on the site always matches the .tex in the repository: edit, push, done.
       - name: Compile the résumé (LaTeX → PDF)
+        if: steps.stats.outputs.should_build == 'true'
         uses: xu-cheng/latex-action@v4
         with:
           working_directory: resume
@@ -32,27 +50,27 @@ jobs:
             template/resume_template.tex
 
       - name: Install poppler (PDF → preview image)
+        if: steps.stats.outputs.should_build == 'true'
         run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v7
-        with:
-          node-version: 22
-          cache: npm
-
       - name: Install dependencies
+        if: steps.stats.outputs.should_build == 'true'
         run: npm ci
 
       - name: Publish the résumé into public/
+        if: steps.stats.outputs.should_build == 'true'
         run: node scripts/build-resume.mjs --collect
 
       - name: Build
+        if: steps.stats.outputs.should_build == 'true'
         run: npm run build
 
       - name: Create .nojekyll file
+        if: steps.stats.outputs.should_build == 'true'
         run: touch out/.nojekyll
 
       - name: Deploy to GitHub Pages
+        if: steps.stats.outputs.should_build == 'true'
         uses: JamesIves/github-pages-deploy-action@v4
         with:
           folder: out

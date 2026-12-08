@@ -59,7 +59,7 @@ export const featured: Project[] = [
     fx: "checks",
     title: "Vetro",
     kicker: "Open source · Emulation & Reverse Engineering",
-    status: { label: "Live · Active", tone: "live" },
+    status: { label: "Live · ★ 15", tone: "live" },
     paragraphs: [
       "A **complete ARM64 Android 15 + microG system emulated inside a browser tab**, with an out-of-band analysis layer that sees and patches everything apps do from outside the guest. No install, no root, no server.",
       "**It runs real Android apps right here on this page**: press play and Flowit launches in an emulated phone inside your tab. Underneath sits a multi-core **AArch64 CPU emulator & block JIT in Rust compiled to WebAssembly**, WebGL2 GPU acceleration (`gfxstream`), and an unmodified AOSP 15 build verified instruction-by-instruction against QEMU (Linux 6.18 boot parity and LTP syscalls in CI). Browse and install **4,100+ compatible F-Droid apps** in one click, manage installed packages, or drag-and-drop any arm64 APK.",
@@ -188,7 +188,7 @@ export const featured: Project[] = [
     fx: "forge",
     title: "Forge Master Calculator & Wiki",
     kicker: "Open source · Community tool",
-    status: { label: "Active · ★ 21", tone: "active" },
+    status: { label: "Active · ★ 23", tone: "active" },
     paragraphs: [
       "The companion the Forge Master community plans its builds with: simulate every battle, compare setups, look up anything in the game. Built and maintained for the players, who send bug reports, game data and pull requests back.",
       "Nothing in it is a guess, and nothing is typed in by hand. **Every time the game ships a new version, the app updates itself**: the new config files are parsed and every calculator, simulator and wiki page follows, 29 versions so far. Battles run on a **combat engine rebuilt from the game's compiled code**: timings, collisions, skills, projectiles and damage formulas. Searches run in web workers, and screenshots are read on-device with Tesseract and an ONNX model.",
@@ -196,7 +196,7 @@ export const featured: Project[] = [
     figures: [
       { value: "29", label: "game versions followed automatically" },
       { value: "1 engine", label: "for quests, dungeons and PvP" },
-      { value: "16 forks", label: "from the community" },
+      { value: "19 forks", label: "from the community" },
     ],
     tags: ["React", "TypeScript", "Vite", "Web Workers", "ONNX", "Reverse engineering"],
     links: { live: "https://1vcian.me/fm", github: "https://github.com/1vcian/fm" },
@@ -208,10 +208,10 @@ export const featured: Project[] = [
     fx: "scan",
     title: "Card Scanner",
     kicker: "Open source · Computer vision",
-    status: { label: "Done · ★ 66", tone: "done" },
+    status: { label: "Done · ★ 67", tone: "done" },
     paragraphs: [
       "**The idea: the model only finds the cards, it never learns them.** An OBB detection model locates each card's shape in the image, and a **perceptual hash** matches the crop against the card database. A new set only needs its pictures in the database: **no retraining**. It all runs client-side, in **under 10 MB**.",
-      "It became the core scanner of the popular open-source [TCG Pocket Collection Tracker](https://github.com/marcelpanse/tcg-pocket-collection-tracker) (★ 160+), and it kept travelling: developers of other apps have written to tell me they built the same solution into theirs.",
+      "It became the core scanner of the popular open-source [TCG Pocket Collection Tracker](https://github.com/marcelpanse/tcg-pocket-collection-tracker) (★ 161), and it kept travelling: developers of other apps have written to tell me they built the same solution into theirs.",
     ],
     figures: [
       { value: "< 10 MB", label: "all in the browser" },
